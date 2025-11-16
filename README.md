@@ -1,56 +1,89 @@
 # PageScan
 
-웹페이지에서 디자인 요소(HTML/CSS)를 추출하고, LLM 분석에 적합한 XML 형식으로 변환하는 CLI 도구입니다.
+> Extract design elements from any webpage and transform them into LLM-ready XML format.
 
-## 기능
+PageScan is a powerful CLI tool that helps you capture HTML/CSS from web pages with intelligent optimization and automatic design token extraction. Perfect for design system analysis, UI component extraction, and AI-assisted design workflows.
 
-- Puppeteer를 사용한 웹페이지 추출
-- 불필요한 요소 제거 및 최적화
-- CSS 토큰 자동 분류 (color, spacing, typography)
-- XML 형식으로 구조화된 출력
+## Features
 
-## 설치
+- **Interactive Extraction** - Launch a browser, set up the page exactly as you want, then extract with a single keypress
+- **Smart Optimization** - Automatically removes scripts, comments, hidden elements, and unnecessary attributes
+- **Design Token Detection** - Auto-categorizes CSS variables into colors, spacing, and typography
+- **LLM-Ready Output** - Structured XML format optimized for AI analysis and processing
+- **Zero Configuration** - Works out of the box with sensible defaults
+
+## Quick Start
+
+Install globally via npm:
 
 ```bash
-pnpm install
+npm install -g pagescan
 ```
 
-## 빌드
+Or use directly with npx:
 
 ```bash
-pnpm build
+npx pagescan https://example.com
 ```
 
-## 사용법
+## Installation
+
+### Using npm
+
+```bash
+npm install -g pagescan
+```
+
+### Using pnpm
+
+```bash
+pnpm add -g pagescan
+```
+
+### Using yarn
+
+```bash
+yarn global add pagescan
+```
+
+## Usage
+
+### Basic Usage
 
 ```bash
 pagescan <URL>
 ```
 
-또는 개발 모드:
+Example:
 ```bash
-pnpm dev <URL>
+pagescan https://github.com
+pagescan https://stripe.com/pricing
 ```
 
-예시:
+### How It Works
+
+1. **Launch** - Run the command with your target URL
+2. **Interact** - A browser window opens - scroll, click, expand menus, etc.
+3. **Capture** - Press Enter in the terminal when ready
+4. **Extract** - PageScan automatically captures and optimizes the HTML/CSS
+5. **Done** - Find your structured XML in the `output/` directory
+
+### Example Workflow
+
 ```bash
-pagescan https://example.com
-pnpm dev https://example.com
+# Extract a component library
+pagescan https://ui.shadcn.com/docs/components/button
+
+# Capture a landing page
+pagescan https://vercel.com
+
+# Analyze a pricing page
+pagescan https://stripe.com/pricing
 ```
 
-### 실행 프로세스
+## Output Format
 
-1. 명령어 실행 후 브라우저가 자동으로 열립니다
-2. 브라우저에서 추출하고 싶은 상태로 페이지를 조작합니다
-3. 준비가 되면 터미널에서 Enter 키를 누릅니다
-4. 자동으로 HTML/CSS가 추출되고 최적화됩니다
-5. `output/` 디렉토리에 XML 파일이 생성됩니다
-
-## 출력
-
-`output/` 디렉토리에 타임스탬프를 파일명으로 하는 XML 파일이 생성됩니다.
-
-### XML 구조
+PageScan generates timestamped XML files in the `output/` directory with the following structure:
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -64,97 +97,131 @@ pnpm dev https://example.com
     <design-tokens>
       <colors>
         <token name="--primary-color" value="#3498db" />
+        <token name="--background" value="#ffffff" />
       </colors>
       <spacing>
         <token name="--spacing-md" value="16px" />
+        <token name="--gap-lg" value="24px" />
       </spacing>
       <typography>
-        <token name="--font-base" value="Arial" />
+        <token name="--font-base" value="Arial, sans-serif" />
+        <token name="--font-size-lg" value="18px" />
       </typography>
     </design-tokens>
 
     <global-styles><![CDATA[
-      /* CSS 내용 */
+      /* Optimized CSS content */
     ]]></global-styles>
   </styles>
 
   <structure>
     <html-content><![CDATA[
-      <!-- HTML 내용 -->
+      <!-- Cleaned HTML structure -->
     ]]></html-content>
   </structure>
 </design-extraction>
 ```
 
-## 개발
+## Optimization Features
 
-### 테스트 실행
+PageScan intelligently cleans extracted HTML by removing:
+
+- `<script>` tags and JavaScript code
+- HTML comments
+- Hidden elements (`display:none`, `visibility:hidden`)
+- Elements with `hidden` attribute
+- Event handlers (`onclick`, `onload`, etc.)
+- Long text content (preserving headings and buttons)
+
+This results in clean, focused output perfect for design analysis and LLM processing.
+
+## Design Token Classification
+
+CSS custom properties are automatically categorized:
+
+| Category | Detected Patterns |
+|----------|------------------|
+| **Colors** | `color`, `background`, `bg`, `border-color`, `fill`, `stroke` |
+| **Spacing** | `margin`, `padding`, `spacing`, `gap`, `inset` |
+| **Typography** | `font`, `text`, `line-height`, `letter-spacing` |
+| **Other** | All other CSS variables |
+
+## Use Cases
+
+- **Design System Analysis** - Extract and analyze design tokens from existing sites
+- **Component Libraries** - Capture UI components for reference or reimplementation
+- **AI-Assisted Design** - Feed structured design data to LLMs for analysis or generation
+- **Design Audits** - Quickly capture and review design patterns across pages
+- **Documentation** - Generate design documentation from live examples
+
+## Development
+
+### Prerequisites
+
+- Node.js 16+
+- pnpm (recommended) or npm
+
+### Setup
 
 ```bash
-pnpm test
+git clone https://github.com/yourusername/design-extractor.git
+cd design-extractor
+pnpm install
 ```
 
-### 테스트 커버리지
+### Available Scripts
 
 ```bash
-pnpm test:coverage
+pnpm build          # Build the project
+pnpm dev <URL>      # Run in development mode
+pnpm test           # Run tests
+pnpm test:coverage  # Run tests with coverage
+pnpm lint           # Lint code
+pnpm typecheck      # Type check
 ```
 
-### 린트
-
-```bash
-pnpm lint
-```
-
-### 타입 체크
-
-```bash
-pnpm typecheck
-```
-
-## 프로젝트 구조
+### Project Structure
 
 ```
 src/
-├── index.ts           # CLI 진입점
-├── core/              # 핵심 로직
-│   ├── extractor.ts   # 추출
-│   ├── optimizer.ts   # 최적화
-│   └── packer.ts      # 패킹
-├── utils/             # 유틸리티
-│   ├── css.ts         # CSS 헬퍼
-│   └── xml.ts         # XML 헬퍼
-├── types/             # 타입 정의
+├── index.ts           # CLI entry point
+├── core/              # Core logic
+│   ├── extractor.ts   # Page extraction
+│   ├── optimizer.ts   # HTML/CSS optimization
+│   └── packer.ts      # XML packaging
+├── utils/             # Utilities
+│   ├── css.ts         # CSS helpers
+│   └── xml.ts         # XML helpers
+├── types/             # Type definitions
 │   └── index.ts
-└── config.ts          # 설정
+└── config.ts          # Configuration
 
 tests/
-├── css-utils.test.ts  # CSS Utils 테스트
-├── xml-utils.test.ts  # XML Utils 테스트
-├── packer.test.ts     # Packer 테스트
-└── fixtures/          # 테스트 데이터
+├── css-utils.test.ts  # CSS utilities tests
+├── xml-utils.test.ts  # XML utilities tests
+├── packer.test.ts     # Packer tests
+└── fixtures/          # Test data
 ```
 
-## 최적화 기능
+## Contributing
 
-추출된 HTML에서 다음 요소들이 자동으로 제거됩니다:
+Contributions are welcome! Please feel free to submit a Pull Request.
 
-- `<script>` 태그
-- HTML 주석
-- `display:none`, `visibility:hidden` 요소
-- `hidden` 속성이 있는 요소
-- 이벤트 핸들러 (onclick, onload 등)
-- 긴 텍스트 축약 (h1-h6, button 제외)
+1. Fork the repository
+2. Create your feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add some amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
 
-## CSS 토큰 분류
+## License
 
-CSS 변수(--로 시작)를 자동으로 다음 카테고리로 분류합니다:
+MIT License - see [LICENSE](LICENSE) for details
 
-- **color**: 색상 관련 변수 (color, background, bg 등)
-- **spacing**: 간격 관련 변수 (margin, padding, spacing, gap 등)
-- **typography**: 타이포그래피 관련 변수 (font, text, line-height 등)
-- **other**: 기타 변수
+## Support
 
-## 라이선스
+- Report bugs: [GitHub Issues](https://github.com/yourusername/design-extractor/issues)
+- Questions: Open a discussion on GitHub
 
-MIT
+---
+
+Made with ❤️ for designers and developers
