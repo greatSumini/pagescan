@@ -150,7 +150,7 @@ import { pack } from './core/packer';
 const program = new Command();
 
 program
-  .name('design-extractor')
+  .name('pagescan')
   .description('웹페이지 디자인 추출 도구')
   .argument('<url>', '추출할 웹페이지 URL')
   .action(async (url: string) => {

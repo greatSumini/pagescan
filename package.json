@@ -1,10 +1,10 @@
 {
-  "name": "design-extractor",
+  "name": "pagescan",
   "version": "1.0.0",
   "description": "웹페이지에서 디자인 요소를 추출하여 XML로 저장하는 CLI 도구",
   "main": "dist/index.js",
   "bin": {
-    "design-extractor": "./dist/index.js"
+    "pagescan": "./dist/index.js"
   },
   "scripts": {
     "build": "tsc",

@@ -1,4 +1,4 @@
-# Design Extractor
+# PageScan
 
 웹페이지에서 디자인 요소(HTML/CSS)를 추출하고, LLM 분석에 적합한 XML 형식으로 변환하는 CLI 도구입니다.
 
@@ -24,11 +24,17 @@ pnpm build
 ## 사용법
 
 ```bash
+pagescan <URL>
+```
+
+또는 개발 모드:
+```bash
 pnpm dev <URL>
 ```
 
 예시:
 ```bash
+pagescan https://example.com
 pnpm dev https://example.com
 ```
 

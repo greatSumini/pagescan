@@ -2,7 +2,7 @@
 
 ## 1. 개요
 
-본 문서는 design-extractor 프로젝트의 구체적인 구현 계획을 담고 있습니다.
+본 문서는 PageScan 프로젝트의 구체적인 구현 계획을 담고 있습니다.
 TDD(Test-Driven Development) 프로세스를 따르며, 주니어 개발자도 단계별로 구현할 수 있도록 상세히 작성되었습니다.
 
 ### 1.1 프로젝트 목표
@@ -158,6 +158,7 @@ output/                         # 생성된 파일 저장
 6. **package.json 스크립트 추가**
    ```json
    {
+     "name": "pagescan",
      "scripts": {
        "build": "tsc",
        "test": "jest",
@@ -1367,13 +1368,13 @@ import { pack } from './core/packer';
 const program = new Command();
 
 program
-  .name('design-extractor')
+  .name('pagescan')
   .description('웹페이지에서 디자인 요소를 추출하여 XML로 저장합니다')
   .version('1.0.0')
   .argument('<url>', '추출할 웹페이지 URL')
   .action(async (url: string) => {
     try {
-      console.log(`\n=== Design Extractor ===`);
+      console.log(`\n=== PageScan ===`);
       console.log(`URL: ${url}\n`);
 
       // 1. 추출
@@ -1569,7 +1570,7 @@ program.parse(process.argv);
 **파일**: `README.md`
 
 ```markdown
-# Design Extractor
+# PageScan
 
 웹페이지에서 디자인 요소(HTML/CSS)를 추출하고, LLM 분석에 적합한 XML 형식으로 변환하는 CLI 도구입니다.
 
