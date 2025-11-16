@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<design-extraction>
+  <metadata>
+    <url>https://example.com</url>
+    <timestamp>2025-01-01T00:00:00.000Z</timestamp>
+  </metadata>
+
+  <styles>
+    <design-tokens>
+      <colors>
+        <token name="--primary-color" value="#3498db" />
+      </colors>
+      <spacing>
+        <token name="--spacing-md" value="16px" />
+      </spacing>
+      <typography>
+        <token name="--font-base" value="'Arial', sans-serif" />
+      </typography>
+    </design-tokens>
+
+    <global-styles><![CDATA[
+    :root {
+      --primary-color: #3498db;
+      --spacing-md: 16px;
+      --font-base: 'Arial', sans-serif;
+    }
+    body { margin: 0; }
+    ]]></global-styles>
+  </styles>
+
+  <structure>
+    <html-content><![CDATA[
+    <html>
+      <body>
+        <div class="container">
+          <h1>Hello World</h1>
+          <p>This is a sample page.</p>
+          <button>Click Me</button>
+        </div>
+      </body>
+    </html>
+    ]]></html-content>
+  </structure>
+</design-extraction>

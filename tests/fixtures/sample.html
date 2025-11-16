@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sample Page</title>
+  <style>
+    :root {
+      --primary-color: #3498db;
+      --spacing-md: 16px;
+      --font-base: 'Arial', sans-serif;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-base);
+    }
+
+    .container {
+      padding: var(--spacing-md);
+    }
+  </style>
+</head>
+<body>
+  <script>
+    console.log('This should be removed');
+  </script>
+
+  <!-- This is a comment -->
+
+  <div class="container">
+    <h1>Hello World</h1>
+    <p>This is a sample page.</p>
+    <button onclick="alert('test')">Click Me</button>
+  </div>
+
+  <div style="display:none">
+    Hidden content
+  </div>
+</body>
+</html>
