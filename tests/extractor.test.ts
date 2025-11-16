@@ -1,14 +1,9 @@
-import { extract, waitForEnter, extractComputedStyles } from '../src/core/extractor';
-import { ExtractedData } from '../src/types';
+/**
+ * @jest-environment node
+ */
 
-// waitForEnter를 모킹하여 자동으로 통과하도록 설정
-jest.mock('../src/core/extractor', () => {
-  const actual = jest.requireActual('../src/core/extractor');
-  return {
-    ...actual,
-    waitForEnter: jest.fn().mockResolvedValue(undefined),
-  };
-});
+import { extract, extractComputedStyles } from '../src/core/extractor';
+import { ExtractedData } from '../src/types';
 
 describe('Extractor', () => {
   describe('extract', () => {

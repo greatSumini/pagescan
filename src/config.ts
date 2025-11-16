@@ -18,4 +18,9 @@ export const CONFIG = {
   },
 
   META_TAGS_TO_KEEP: ['viewport', 'charset'],
+
+  // 테스트 모드 설정
+  TEST: {
+    SKIP_WAIT_FOR_ENTER: process.env.NODE_ENV === 'test',
+  },
 } as const;

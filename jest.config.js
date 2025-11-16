@@ -8,4 +8,5 @@ module.exports = {
     'src/**/*.ts',
     '!src/**/*.d.ts',
   ],
+  setupFiles: ['<rootDir>/tests/jest.setup.env.js'],
 };

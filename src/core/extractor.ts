@@ -1,7 +1,7 @@
-import puppeteer, { Browser, Page } from 'puppeteer';
-import * as readline from 'readline';
-import { ExtractedData } from '../types';
-import { CONFIG } from '../config';
+import puppeteer, { Browser, Page } from "puppeteer";
+import * as readline from "readline";
+import { ExtractedData } from "../types";
+import { CONFIG } from "../config";
 
 /**
  * 웹페이지에서 HTML과 CSS를 추출합니다.
@@ -20,10 +20,12 @@ export async function extract(url: string): Promise<ExtractedData> {
 
     // 2. 새 페이지 생성 및 이동
     const page = await browser.newPage();
-    await page.goto(url, { waitUntil: CONFIG.BROWSER.WAIT_UNTIL });
+    await page.goto(url);
 
-    // 3. 사용자 입력 대기
-    await waitForEnter();
+    // 3. 사용자 입력 대기 (테스트 모드에서는 스킵)
+    if (!CONFIG.TEST.SKIP_WAIT_FOR_ENTER) {
+      await waitForEnter();
+    }
 
     // 4. HTML 추출
     const html = await page.content();
@@ -38,7 +40,6 @@ export async function extract(url: string): Promise<ExtractedData> {
       css,
       timestamp: new Date().toISOString(),
     };
-
   } catch (error) {
     throw new Error(`페이지 추출 실패: ${(error as Error).message}`);
   } finally {
@@ -53,7 +54,7 @@ export async function extract(url: string): Promise<ExtractedData> {
  * 사용자가 Enter 키를 누를 때까지 대기합니다.
  */
 export async function waitForEnter(): Promise<void> {
-  console.log('\n준비되면 Enter를 눌러주세요...');
+  console.log("\n준비되면 Enter를 눌러주세요...");
 
   const rl = readline.createInterface({
     input: process.stdin,
@@ -61,7 +62,7 @@ export async function waitForEnter(): Promise<void> {
   });
 
   return new Promise((resolve) => {
-    rl.question('', () => {
+    rl.question("", () => {
       rl.close();
       resolve();
     });
@@ -78,7 +79,7 @@ export async function extractComputedStyles(page: Page): Promise<string> {
     const styles: string[] = [];
 
     // 모든 <style> 태그 수집
-    document.querySelectorAll('style').forEach((styleElement) => {
+    document.querySelectorAll("style").forEach((styleElement) => {
       if (styleElement.textContent) {
         styles.push(styleElement.textContent);
       }
@@ -87,6 +88,6 @@ export async function extractComputedStyles(page: Page): Promise<string> {
     // 인라인 스타일도 수집 (향후 확장)
     // document.querySelectorAll('[style]').forEach(...)
 
-    return styles.join('\n\n');
+    return styles.join("\n\n");
   });
 }
