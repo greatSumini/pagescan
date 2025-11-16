@@ -1,11 +1,17 @@
 {
   "name": "pagescan",
-  "version": "1.0.0",
+  "version": "0.0.0",
   "description": "웹페이지에서 디자인 요소를 추출하여 XML로 저장하는 CLI 도구",
   "main": "dist/index.js",
+  "types": "dist/index.d.ts",
   "bin": {
     "pagescan": "./dist/index.js"
   },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
   "scripts": {
     "build": "tsc",
     "test": "jest",
@@ -14,16 +20,32 @@
     "lint": "eslint src/**/*.ts",
     "typecheck": "tsc --noEmit",
     "start": "node dist/index.js",
-    "dev": "tsc && node dist/index.js"
+    "dev": "tsc && node dist/index.js",
+    "prepublishOnly": "npm run build"
   },
   "keywords": [
     "design",
     "extractor",
     "cli",
-    "web"
+    "web",
+    "scraping",
+    "puppeteer",
+    "design-system",
+    "xml"
   ],
   "author": "",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/design-extractor.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yourusername/design-extractor/issues"
+  },
+  "homepage": "https://github.com/yourusername/design-extractor#readme",
+  "publishConfig": {
+    "access": "public"
+  },
   "devDependencies": {
     "@types/jest": "^30.0.0",
     "@types/node": "^24.10.1",
